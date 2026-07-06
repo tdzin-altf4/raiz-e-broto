@@ -5,6 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Raiz & Broto — Viveiro de Plantas</title>
 <meta name="description" content="Raiz & Broto — viveiro de plantas nativas e mudas, cultivadas com cuidado desde a semente.">
+<link rel="canonical" href="https://tdzin-altf4.github.io/raiz-e-broto/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F1E4'/%3E%3Cline x1='16' y1='28' x2='16' y2='10' stroke='%233E5636' stroke-width='2'/%3E%3Cellipse cx='9' cy='15' rx='6' ry='4' fill='%235C7A4E' transform='rotate(-20 9 15)'/%3E%3Cellipse cx='23' cy='11' rx='6' ry='4' fill='%235C7A4E' transform='rotate(20 23 11)'/%3E%3C/svg%3E">
+
+<meta property="og:title" content="Raiz & Broto — Viveiro de Plantas">
+<meta property="og:description" content="Viveiro de plantas nativas e mudas, cultivadas com cuidado desde a semente.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdzin-altf4.github.io/raiz-e-broto/">
+<meta property="og:image" content="https://images.pexels.com/photos/6508425/pexels-photo-6508425.jpeg?auto=compress&cs=tinysrgb&w=800">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raiz & Broto — Viveiro de Plantas">
+<meta name="twitter:description" content="Viveiro de plantas nativas e mudas, cultivadas com cuidado desde a semente.">
+<meta name="twitter:image" content="https://images.pexels.com/photos/6508425/pexels-photo-6508425.jpeg?auto=compress&cs=tinysrgb&w=800">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Raiz & Broto",
+  "description": "Viveiro de plantas nativas e mudas cultivadas desde a semente.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Estrada das Estufas, km 5 — Zona Rural"
+  },
+  "telephone": "+5519993338811",
+  "email": "oi@raizebroto.com.br",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "opens": "08:00",
+    "closes": "17:00"
+  }
+}
+</script>
 <style>
   :root{
     --leaf:#5C7A4E;
@@ -20,6 +53,10 @@
   html{scroll-behavior:smooth;}
   body{background:var(--cream); color:var(--ink); font-family:'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; line-height:1.65;}
   a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--terracotta); outline-offset:3px; border-radius:2px;}
+
+  .skip-link{position:absolute; left:-999px; top:auto; background:var(--leaf-deep); color:var(--cream); padding:12px 20px; z-index:100; font-size:13px;}
+  .skip-link:focus{left:16px; top:16px;}
   .wrap{max-width:1100px; margin:0 auto; padding:0 36px;}
   .serif{font-family:Georgia,serif;}
 
@@ -84,7 +121,8 @@
   /* SOBRE */
   .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
   .about-photo{aspect-ratio:4/3; overflow:hidden; border-radius:16px;}
-  .about-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .about-photo img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
+  .about-photo:hover img{transform:scale(1.03);}
   .about-text p{color:var(--ink-soft); margin-bottom:16px; font-size:15.5px;}
   .stats{display:flex; gap:36px; margin-top:28px; flex-wrap:wrap;}
   .stat strong{display:block; font-size:1.8rem; font-family:Georgia,serif; color:var(--leaf-deep);}
@@ -101,8 +139,11 @@
   .reveal.in-view{ opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
     .sprout-leaf{ opacity:1 !important; transform:scale(1) !important; transition:none; }
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    .plant .p-photo img, .about-photo img{transition:none !important;}
+    .plant:hover .p-photo img, .about-photo:hover img{transform:none;}
   }
 
   @media(max-width:900px){
@@ -122,9 +163,17 @@
     .contact-inner{grid-template-columns:1fr;}
     .sprout-stage{display:none;}
   }
+
+  @media(max-width:380px){
+    .wrap{padding:0 20px;}
+    h1{font-size:28px;}
+    h2{font-size:30px;}
+  }
 </style>
 </head>
 <body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
@@ -135,13 +184,13 @@
       <a href="#sobre">Sobre</a>
       <a href="#contato">Visitar</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<header class="hero wrap">
+<header class="hero wrap" id="conteudo">
   <div class="sprout-stage">
     <svg viewBox="0 0 60 220">
       <line x1="30" y1="220" x2="30" y2="20" stroke="var(--leaf-deep)" stroke-width="3"/>
@@ -171,7 +220,7 @@
       <a href="#contato" class="btn btn-line">Visitar o viveiro</a>
     </div>
     <div class="hero-photo">
-      <img src="https://images.pexels.com/photos/6508425/pexels-photo-6508425.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Estufa com variedade de plantas">
+      <img src="https://images.pexels.com/photos/6508425/pexels-photo-6508425.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Estufa com variedade de plantas" width="800" height="600" fetchpriority="high">
     </div>
   </div>
 </header>
@@ -184,7 +233,7 @@
   </div>
   <div class="plants">
     <div class="plant reveal">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/4505144/pexels-photo-4505144.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Plantas em vasos de barro"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/4505144/pexels-photo-4505144.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Plantas em vasos de barro" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Coleção Terracota</h3>
         <p>Suculentas e cactos variados, vaso incluso.</p>
@@ -192,7 +241,7 @@
       </div>
     </div>
     <div class="plant reveal" style="transition-delay:.06s">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/12935672/pexels-photo-12935672.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Plantas de folhagem em vasos"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/12935672/pexels-photo-12935672.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Plantas de folhagem em vasos" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Folhagem Tropical</h3>
         <p>Espécies de sombra, ideais para interior iluminado.</p>
@@ -200,7 +249,7 @@
       </div>
     </div>
     <div class="plant reveal" style="transition-delay:.12s">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/31416062/pexels-photo-31416062.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Plantas em peitoril de janela"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/31416062/pexels-photo-31416062.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Plantas em peitoril de janela" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Dupla de Janela</h3>
         <p>Par de espécies pequenas, perfeitas para peitoril.</p>
@@ -208,7 +257,7 @@
       </div>
     </div>
     <div class="plant reveal" style="transition-delay:.18s">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/28804255/pexels-photo-28804255.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Viveiro externo com árvores e plantas"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/28804255/pexels-photo-28804255.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Viveiro externo com árvores e plantas" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Mudas de Árvore Nativa</h3>
         <p>Ipê, jacarandá e outras espécies para plantio externo.</p>
@@ -247,7 +296,7 @@
 <section id="sobre" class="wrap">
   <div class="about-grid">
     <div class="about-photo reveal">
-      <img src="https://images.pexels.com/photos/6508571/pexels-photo-6508571.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Jardineiro cuidando de mudas na estufa">
+      <img src="https://images.pexels.com/photos/6508571/pexels-photo-6508571.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Jardineiro cuidando de mudas na estufa" width="700" height="525" loading="lazy">
     </div>
     <div class="about-text reveal" style="transition-delay:.1s">
       <div class="eyebrow">Nossa história</div>
@@ -270,13 +319,13 @@
         <div class="eyebrow">Visite o viveiro</div>
         <h2>Aberto <em>todos os dias</em></h2>
       </div>
-      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+      <a href="https://wa.me/5519993338811" class="btn btn-solid" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
     <div>
       <div class="info-row"><span>Endereço</span>Estrada das Estufas, km 5 — Zona Rural</div>
       <div class="info-row"><span>Horário</span>Todos os dias, 8h às 17h</div>
-      <div class="info-row"><span>Telefone</span>(19) 99333-8811</div>
-      <div class="info-row"><span>E-mail</span>oi@raizebroto.com.br</div>
+      <div class="info-row"><span>Telefone</span><a href="tel:+5519993338811">(19) 99333-8811</a></div>
+      <div class="info-row"><span>E-mail</span><a href="mailto:oi@raizebroto.com.br">oi@raizebroto.com.br</a></div>
     </div>
   </div>
 </section>
@@ -291,9 +340,15 @@
 <script>
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
